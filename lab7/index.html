@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab7 Relecloud</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #20284a;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .box {
+      background: #111827;
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .offer {
+      background: #334155;
+      display: inline-block;
+      padding: 20px;
+      margin: 10px;
+      border-radius: 12px;
+      width: 180px;
+    }
+
+    button {
+      background: #38bdf8;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    input, select {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+    }
+
+    .message {
+      color: #86efac;
+      font-size: 20px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app" class="box">
+    <h1>🌙 Relecloud Travel</h1>
+    <h2>Бронювання подорожі на Місяць</h2>
+
+    <div class="offer" v-for="offer in offers" :key="offer.id">
+      <h3>{{ offer.icon }} {{ offer.name }}</h3>
+      <p>Тривалість: {{ offer.days }} днів</p>
+      <p>Ціна: {{ offer.price }} $</p>
+      <button @click="chooseOffer(offer)">Вибрати</button>
+    </div>
+
+    <div v-if="selectedOffer">
+      <h2>Форма бронювання</h2>
+
+      <input type="text" v-model="userName">
+
+      <select v-model="places">
+        <option value="1">1 місце</option>
+        <option value="2">2 місця</option>
+        <option value="3">3 місця</option>
+      </select>
+
+      <br>
+
+      <button @click="makeBooking">Забронювати</button>
+
+      <h3>Обрана пропозиція: {{ selectedOffer.name }}</h3>
+      <p>Загальна сума: {{ totalPrice }} $</p>
+    </div>
+
+    <div class="message" v-if="message">
+      {{ message }}
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+  <script>
+    const app = Vue.createApp({
+      data() {
+        return {
+          userName: 'Яна',
+          places: 1,
+          selectedOffer: null,
+          message: '',
+          offers: [
+            { id: 1, icon: '🛰️', name: 'Орбітальний тур', days: 2, price: 4500 },
+            { id: 2, icon: '🚀', name: 'Місячна експедиція', days: 5, price: 11000 },
+            { id: 3, icon: '⭐', name: 'Преміум політ', days: 9, price: 24000 }
+          ]
+        }
+      },
+
+      computed: {
+        totalPrice() {
+          return this.selectedOffer.price * Number(this.places)
+        }
+      },
+
+      methods: {
+        chooseOffer(offer) {
+          this.selectedOffer = offer
+          this.message = ''
+        },
+
+        makeBooking() {
+          this.message = '✅ ' + this.userName + ', ваше бронювання "' + this.selectedOffer.name + '" успішно створено. Сума: ' + this.totalPrice + ' $.'
+        }
+      }
+    })
+
+    app.mount('#app')
+  </script>
+</body>
+</html>
